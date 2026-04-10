@@ -40,4 +40,17 @@ const obtenerData = async () => {
 }
 obtenerData()
 
+function renderData(apiResponse){
+	apiResponse.forEach(element =>(
+		const toInsert = document.createElement("div")
+		toInsert.innerHTML = `<article>
+		<h1>$(element.title)</h1>
+		<p>$(element.completed)</p>`
+	   </article>
+	   toInsert.classlist.add("otra")
+	   document.body.append(toInsert)
+)
+
+classlist: es la forma de darle una clase al elemento (puede ser el elemento padre)
+
 ============================================================================================

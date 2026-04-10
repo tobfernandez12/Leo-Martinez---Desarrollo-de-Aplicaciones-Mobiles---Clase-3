@@ -1,0 +1,43 @@
+Asincronía
+El concepto: mandás un pedido (ej. pedir una lista de contactos) y JS sigue ejecutando
+el resto del código. Cuando la respuesta llega, se ejecuta un "callback" o se resuelve una "promesa".
+callback: es cuando una función se ejecuta a determinar una acción
+
+Promesas: Un objeto que representa un valor que puede estar disponible ahora, en el futuro o nunca. Tienen
+tres estados: Pending, Fullfilled(completada) o Rejected.
+
+tomada de nota:
+const URL = "https://......."
+el metodo de el then es el más sencillo de aplicar
+fetch(URLAPI)
+lo primero que tenemos que hacer es gaurdar la api en una variable
+
+.then(response => response.json())
+yo se que esto me vaa a retornar una promesa, hay que transfromarla a json
+como se que tengo que hacerle otra promesa, ya que una es para el JSON y otra para la promesa
+
+.catch(error => ))
+
+el codigo async await es necesario meterlo dentro de una función asíncrona
+
+ejemplo:
+======================================================================================
+const URLAPI = "https://...."
+
+fetch(URLAPI)
+	.then(response => response.json())
+	.then(response => console.log(`Usando Fetch $({response.title}`))
+	.catch(error => console.log(error))
+
+const obtenerData = async () => {
+	try {
+		const response = await fetch(URLAPI)
+		const dataFinal = await response.json()
+		console.log(dataFinal)
+	    } catch (error) {
+		console.log(error)
+	    }
+}
+obtenerData()
+
+============================================================================================
